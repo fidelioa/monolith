@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monolith — Classification of Fractures and Fracture Healing</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #e5e5e5;
+            --accent-color: #888888;
+            --border-color: #222222;
+            --hover-color: #ffffff;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--hover-color);
+        }
+
+        main {
+            max-width: 800px;
+            margin: 80px auto;
+        }
+
+        .page-header {
+            margin-bottom: 60px;
+        }
+
+        .breadcrumb {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--hover-color);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            color: var(--hover-color);
+            margin: 50px 0 20px 0;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 12px;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #dddddd;
+            margin: 25px 0 10px 0;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            color: #cccccc;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            color: #cccccc;
+            font-size: 0.95rem;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .highlight-box {
+            background-color: #111111;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #d4d4d4;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        th {
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: #cccccc;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            color: var(--hover-color);
+            background-color: #111111;
+        }
+
+        .viva-note {
+            background-color: #161611;
+            border-left: 3px solid #cc9900;
+            padding: 15px;
+            margin: 25px 0;
+            font-size: 0.9rem;
+            color: #e5e5e5;
+        }
+
+        .viva-note strong {
+            color: #fff;
+            font-family: var(--font-mono);
+        }
+
+        .flow-step {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #cccccc;
+            background: #111111;
+            padding: 8px 15px;
+            margin: 5px 0;
+            border-radius: 4px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: var(--accent-color);
+            margin: 4px 0;
+            font-weight: bold;
+        }
+
+        footer {
+            max-width: 800px;
+            margin: 100px auto 40px auto;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Monolith</div>
+        <ul class="nav-links">
+            <li><a href="https://fidelioa.github.io/monolith">Home</a></li>
+            <li><a href="https://fidelioa.github.io/monolith/archives">Archives</a></li>
+            <li><a href="https://fidelioa.github.io/monolith/about">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <div class="breadcrumb">
+                <a href="https://fidelioa.github.io/monolith/archives">Archives</a> / 
+                <a href="https://fidelioa.github.io/monolith/archives/orthopaedics/index.html">Orthopaedics</a> / Traumatology
+            </div>
+            <h1>Classification of Fractures &amp; Fracture Healing</h1>
+            <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); margin-top: 5px;">Orthopaedics — Fast Track Clinical Science TU Vol. 4 (4th Year)</p>
+        </section>
+
+        <!-- PAST QUESTIONS -->
+        <h2>Past Questions Bank</h2>
+        <h3 style="color: #a5a5a5;">KU Past Questions</h3>
+        <ol style="margin-bottom: 20px; color: #a5a5a5; font-size: 0.9rem;">
+            <li>What are the types of fracture? Describe in detail why delayed healing occurs in a fracture. (4+8=12) [2002 Dec]</li>
+            <li>How fracture of bone heals? What may be the complications of an untreated fracture? What is pseudoarthrosis? [3+6+2=11] (2011 July)</li>
+            <li>Write about Compartment syndrome: signs, symptoms and treatment. [2+2+2=6] (2011 Jan)</li>
+            <li>How will you classify fractures? (4) [2009 July]</li>
+            <li>Describe the complications of fractures in general. [4] [2009 Dec]</li>
+            <li>Write about compartmental syndrome: Sign, symptoms and treatment. (2+2+2=6) [2010 Dec]</li>
+            <li>Write short notes on:
+                <ul>
+                    <li>a. Compartment syndrome (2011 July) [2006 Dec] [2003 Dec]</li>
+                    <li>b. Skeletal traction [2002 June]</li>
+                    <li>c. External fixation of long bone fracture [2010 July]</li>
+                    <li>d. Pathological fractures [4 marks] (2011 July)</li>
+                    <li>e. Skin traction [4 marks] (2012 Jan)</li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- DEFINITION & CLASSIFICATION -->
+        <h2>Definition &amp; Classification of Fractures</h2>
+        <div class="highlight-box">
+            <strong>Definition of Fracture:</strong> Fracture is defined as a break in the structural continuity of bone.
+        </div>
+
+        <h3>1. Based on Etiology</h3>
+        <ul>
+            <li><strong>a. Traumatic fracture:</strong> Fracture sustained due to trauma (excessive force beyond its outstanding capacity), e.g., RTA, fall from height.</li>
+            <li><strong>b. Pathological fracture:</strong> Fracture sustained in the bone previously affected by some disease. With even trivial force or even without force, it can occur. e.g., Fracture in bone affected by secondary bone metastasis, Osteoporosis, or Paget's disease. Non-union is more common even with best treatment.</li>
+            <li><strong>c. Stress fracture:</strong> A special type of fracture sustained due to chronic repetitive injury (stress) causing a break in bony trabeculae. These often present as only pain and may not be visible on X-rays.</li>
+        </ul>
+
+        <h3>2. Based on Displacement</h3>
+        <ul>
+            <li><strong>a. Undisplaced fracture:</strong> Fracture of bone without any signs of displacement of fragment.</li>
+            <li><strong>b. Displaced fracture:</strong> Fracture of bone with displacement in between fragments.
+                <ul>
+                    <li>Displacement can be in the form of <strong>rotation, shift, angulation, or overlapping</strong> between two fragments.</li>
+                    <li>The factors responsible for displacement are: (i) the fracturing force; (ii) the muscle pull on the fracture fragments; and (iii) the gravity.</li>
+                    <li>While describing the displacements of a fracture, conventionally, it is the displacement of the <em>distal fragment in relation to the proximal fragment</em> which is mentioned.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>3. Based on Communication with External Environment / Body Cavities</h3>
+        <ul>
+            <li><strong>a. Closed fracture (simple):</strong> Fracture with overlying soft tissue &amp; skin intact.</li>
+            <li><strong>b. Open fracture (compound):</strong> Fracture with overlying skin breached so that fracture fragments directly communicate with external environment / body cavity, e.g., Open fracture of tibia, open fracture of mandibular body (communicates with oral cavity).
+                <ul>
+                    <li><strong>i. Internally open fracture:</strong> Bone pierces skin &amp; soft tissue &amp; becomes open fracture.</li>
+                    <li><strong>ii. Externally open fracture:</strong> Weapon causing fracture lacerates and becomes open fracture.</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="viva-note">
+            <strong>Clinical Note:</strong> There is risk of bone infection in open fracture and it is <em>more</em> in externally open fracture.
+        </div>
+
+        <h3>4. Based on Complexity of Treatment</h3>
+        <ul>
+            <li><strong>a. Simple fracture:</strong> If fracture results in 2 bony fragments which is easier to treat, e.g., Transverse fracture of humerus.</li>
+            <li><strong>b. Complex fracture:</strong> If fracture results in multiple bony fragments which is difficult to treat, e.g., Comminuted fracture of humerus.</li>
+        </ul>
+
+        <h3>5. Based on Nature of Injuring Force</h3>
+        <ul>
+            <li><strong>a. High velocity injury/fracture:</strong> Fracture due to high velocity injury, e.g., RTA. In these fractures, there is severe soft tissue injury (periosteal and muscle injury). There is extensive devascularisation of fracture ends. Such fractures are often unstable, and slow to heal.</li>
+            <li><strong>b. Low velocity injury/fracture:</strong> Fracture due to mild trauma, e.g., fall from small height.</li>
+        </ul>
+
+        <h3>6. Based on Pattern</h3>
+        <ul>
+            <li><strong>a. Transverse fracture:</strong> Fracture line is more or less perpendicular to longitudinal axis of bone, e.g., fracture due to bending force. The angle made by the fracture line with the horizontal is less than 30 degrees.</li>
+            <li><strong>b. Oblique fracture:</strong> Fracture line is oblique to longitudinal axis of bone, e.g., fracture due to bending force. The angle made by the fracture line with the horizontal is more than 30 degrees.</li>
+            <li><strong>c. Spiral fracture:</strong> Fracture line runs spirally in more than one plane, e.g., fracture due to twisting force.</li>
+            <li><strong>d. Comminuted fracture:</strong> Multiple fracture lines appearing to arise from a single point are present, e.g., fracture due to crushing/compression force.</li>
+            <li><strong>e. Segmental fracture:</strong> More than 2 bone fracture lines are present &amp; at different levels.</li>
+        </ul>
+
+        <h3>7. Based on Extent of Fracture Line</h3>
+        <ul>
+            <li><strong>a. Complete fracture:</strong> Bone completely broken into 2 or more fragments. It is more likely to get displaced and with extensive soft tissue injury.</li>
+            <li><strong>b. Incomplete fracture:</strong> Bone incompletely broken such that periosteum of one side remains intact. Reduction is easy and healing is quick.</li>
+        </ul>
+
+        <!-- PATHOLOGICAL FRACTURE -->
+        <h2>Pathological Fracture</h2>
+        <p>A fracture through a bone which has been made weak by some underlying disease is called pathological fracture.</p>
+
+        <h3>Causes</h3>
+        <ol>
+            <li><strong>Localized diseases:</strong>
+                <ul>
+                    <li>a. Infections: chronic osteomyelitis, tuberculous osteomyelitis</li>
+                    <li>b. Tumors: benign, malignant and metastatic</li>
+                    <li>c. Noncancerous tumors and cysts</li>
+                </ul>
+            </li>
+            <li><strong>Generalized diseases:</strong>
+                <ul>
+                    <li>a. Osteoporosis</li>
+                    <li>b. Osteomalacia</li>
+                    <li>c. Paget's disease of bone</li>
+                    <li>d. Osteogenesis imperfecta</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>Clinical Features</h3>
+        <ul>
+            <li><strong>Pain:</strong> Most common preceding fracture, night pain, constant dull in nature, aggravated by activity.</li>
+            <li><strong>Constitutional symptoms:</strong> Anorexia, night sweats, weight loss, fatigue.</li>
+            <li><strong>Factors suggesting pathologic fracture:</strong>
+                <ul>
+                    <li>a. Spontaneous fracture</li>
+                    <li>b. Fracture due to minor trauma</li>
+                    <li>c. Pain at site preceding fracture</li>
+                    <li>d. Multiple recent fractures</li>
+                    <li>e. Age &gt; 45 years</li>
+                    <li>f. Prior history of malignancy</li>
+                    <li>g. Unusual fracture patterns</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Investigations</h3>
+        <ul>
+            <li><strong>Laboratory tests:</strong> Serum calcium and phosphorus levels, blood counts, Hb, acid phosphatases, tumor markers (PSA, CEA, CA125, TFTs).</li>
+            <li><strong>Plain X-ray:</strong>
+                <ul>
+                    <li>Fracture line extending through a destructive lesion in the bone, usually transverse in direction.</li>
+                    <li>Surrounding bone may demonstrate endosteal scalloping, cortical destruction, permeative pattern.</li>
+                    <li>Frequently associated with soft tissue mass.</li>
+                </ul>
+            </li>
+            <li><strong>Biopsies:</strong> To check for tumors, infections or both.</li>
+            <li><strong>Imaging:</strong> CT scan, MRI or nuclear bone scan to get a better look.</li>
+        </ul>
+
+        <h3>Treatment</h3>
+        <ul>
+            <li>Depends upon the underlying condition and its treatment is necessary.</li>
+            <li><strong>Non-operative management:</strong> Analgesia, bracing.</li>
+            <li><strong>Operative:</strong> Open reduction internal fixation, intramedullary device provides better stability, bone cement can be used.</li>
+        </ul>
+
+        <!-- STRESS FRACTURE -->
+        <h2>Stress Fracture</h2>
+        <p>Stress fracture occurs through an otherwise normal bone that is subjected to repeated episodes of stress, less severe than that necessary to produce an acute fracture; results from repetitive submaximal forces that exceed the adaptive ability of the bone.</p>
+        <ul>
+            <li>Common in athletes and military recruits.</li>
+            <li>Weight bearing lower limb more prone: Tibia (most common), Tarsal and metatarsal.</li>
+        </ul>
+
+        <h3>Specific Anatomic Sites</h3>
+        <ul>
+            <li><strong>Metatarsals:</strong> March fracture / 2nd metatarsal neck</li>
+            <li><strong>Tibial shaft:</strong> Proximal 3rd in children, mid 3rd in athletes, distal 3rd in elderly</li>
+            <li><strong>Calcaneum:</strong> Adults / compression stress / anterior to tuberosity</li>
+            <li><strong>Shaft of humerus:</strong> Cricket or throwing sports</li>
+            <li><strong>Ribs:</strong> Golf</li>
+            <li><strong>Spine:</strong> Gymnastics</li>
+        </ul>
+
+        <h3>Clinical Features</h3>
+        <ul>
+            <li>History of unaccustomed repeated activity</li>
+            <li><strong>Sequence:</strong> Pain after exercise &rarr; pain during exercise &rarr; pain without exercise</li>
+            <li>History of previous stress fractures or other painful sites</li>
+            <li>Focal bone pain with palpation and stressing</li>
+            <li>Local swelling (late presentation)</li>
+        </ul>
+
+        <h3>Investigations</h3>
+        <ul>
+            <li><strong>X-ray:</strong>
+                <ul>
+                    <li>Normal in 1st, 2–3 wks after the onset of symptoms.</li>
+                    <li>Periosteal response: 3 months after onset of symptoms.</li>
+                    <li>Periosteal bone formation, horizontal or oblique linear patterns of sclerosis, endosteal callus and a frank fracture line.</li>
+                </ul>
+            </li>
+            <li>Scintigraphy</li>
+            <li>Bone scan</li>
+            <li>CT scan and MRI</li>
+        </ul>
+
+        <h3>Treatment</h3>
+        <ul>
+            <li>Rest to allow bone remodeling process followed by limited weight bearing to full weight bearing.</li>
+            <li>Identifying and correcting any predisposing factors.</li>
+            <li>Training errors: identified and corrected.</li>
+        </ul>
+
+        <!-- HEALING OF FRACTURES -->
+        <h2>Healing of Fractures</h2>
+        <h3 style="color: #a5a5a5;">Past Questions (TU)</h3>
+        <ol style="margin-bottom: 20px; color: #a5a5a5; font-size: 0.9rem;">
+            <li>Define fracture. Describe stages of fracture healing. 5 (2073/8)</li>
+            <li>Define fracture. Mention types of fracture and describe stages of fracture healing. 1+1.5+2.5=5 (2071/3)</li>
+            <li>What are the stages of fracture healing? Discuss the factors leading to non-union of fracture. 5 (2072 S)</li>
+        </ol>
+
+        <h3>Healing of Fracture of Long Bones [TU 2073, 072, 071 / KU 2011]</h3>
+        <p>Healing of bone occurs with formation of mineralised mesenchymal tissue. Healing of bone in tubular bone occurs in 5 stages:</p>
+
+        <div class="flow-step">1. Stage of Tissue Destruction &amp; Haematoma Formation (First 7 days)</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">2. Stage of Inflammation &amp; Granulation Tissue Formation (2–3 weeks)</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">3. Stage of Callus Formation (4–12 weeks)</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">4. Stage of Remodelling / Consolidation (1–4 years)</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">5. Stage of Modelling / Remodelling (Reshaping — Wolff's Law)</div>
+
+        <ol>
+            <li><strong>Stage of tissue destruction and haematoma formation:</strong>
+                <ul>
+                    <li>This stage lasts for <strong>first 7 days</strong>.</li>
+                    <li>Periosteum and local soft tissues are lacerated &amp; hematoma forms over injury site by collected blood from torn blood vessels.</li>
+                    <li>There is ischaemic necrosis of fracture ends.</li>
+                    <li>Deprived of their blood supply, some osteocytes die whereas others are sensitised to respond subsequently by differentiating into daughter cells. These cells later contribute to the healing process.</li>
+                </ul>
+            </li>
+            <li><strong>Stage of inflammation and granulation tissue formation:</strong>
+                <ul>
+                    <li>This stage lasts for <strong>2–3 weeks</strong>.</li>
+                    <li>In this stage, the sensitised precursor cells (daughter cells) produce cells which differentiate and organise to provide blood vessels, fibroblasts, osteoblasts, macrophages etc.</li>
+                    <li>Collectively they form a soft granulation tissue in the space between the fracture fragments.</li>
+                    <li>Slow absorption of clotted haematoma by macrophages and giant cells occurs.</li>
+                    <li>Proliferation of fine new capillaries and fibroblasts forms soft tissue anchorage but without structural rigidity.</li>
+                    <li>In this stage osteoblasts are few and hence granulation tissue like fibroblasts, angiogenic cells and macrophage-giant cells predominates and hence bone formation is insignificant.</li>
+                </ul>
+            </li>
+            <li><strong>Stage of callus formation:</strong>
+                <ul>
+                    <li>This stage lasts for <strong>(4–12) weeks</strong>.</li>
+                    <li>Under influence of FGF, TGF-&#946; and bone morphogenic protein and favourable condition, proliferating cells of granulation tissue further differentiate into osteoblasts and the number of osteoblasts increases and these cells lay down an intercellular matrix which soon becomes impregnated with calcium salts.</li>
+                    <li>This forms <strong>callus / woven bone</strong> (<em>first radiological sign of bone union</em>) which imparts good strength at fracture site.</li>
+                    <li>Simultaneously, osteoclasts also start appearing at site of wound healing which are derived from new blood vessels to mop up dead tissue.</li>
+                </ul>
+            </li>
+            <li><strong>Stage of remodelling (earlier called as stage of consolidation):</strong>
+                <ul>
+                    <li>Slow process and takes about <strong>(1–4) years</strong> to complete.</li>
+                    <li>Pocket of callus / woven bone / immature bone is replaced by pocket of lamellar bone / mature bone by continuous osteoclastic and osteoblastic activity.</li>
+                </ul>
+            </li>
+            <li><strong>Stage of modelling (earlier called as stage of remodelling):</strong>
+                <ul>
+                    <li>Reshaping of bone occurs at endosteal and periosteal surface.</li>
+                    <li>Major stimulus comes from local bone strains during activity especially weight bearing stresses &amp; muscle pull.</li>
+                    <li>Thicker lamellae are laid down where stresses are high (<strong>Wolff's law</strong>).</li>
+                    <li>Especially in children and with angulated fractures, bone reassumes to be in original shape.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>Factors Affecting Healing of the Fractures [KU 2002]</h3>
+        <ol>
+            <li><strong>Patient's factors:</strong>
+                <ul>
+                    <li><strong>a. Age:</strong> Paediatric fractures: Early callus formation, high remodelling capacity. Older age fractures: Delayed healing with less remodelling.</li>
+                    <li><strong>b. Bone involved:</strong> Flat &amp; cancellous bone unites faster than tubular &amp; cortical bone.</li>
+                    <li><strong>c. Location:</strong> Diaphyseal fracture and metaphyseal fracture have variable healing period.</li>
+                    <li><strong>d. Associated injuries &amp; medical problems:</strong> Multiple injuries e.g., lung injury along with rib fractures and co-morbidities like DM, HTN.</li>
+                    <li><strong>e. Pattern of fractures:</strong> Spiral fracture unites faster than oblique, which is faster than transverse fracture. Comminuted fractures heal slowly and often result in non-union (delayed union).</li>
+                    <li><strong>f. Disturbed patho-anatomy:</strong> Factors like soft tissue interposition between fracture ends, distraction at fracture site, associated injury to blood vessel leading to ischaemic fracture ends, anatomical peculiarities of blood supply to certain bone, e.g., Scaphoid fractures have slower healing.</li>
+                    <li><strong>g. Nature of fracture:</strong> Open fractures and fracture with infection often go into delayed union and non-union.</li>
+                    <li><strong>h. Nutrition of patient</strong></li>
+                    <li><strong>i. Nature of trauma:</strong> Varies with patient and high velocity trauma heals slowly.</li>
+                </ul>
+            </li>
+            <li><strong>Factors related to doctor's intervention / treatment:</strong>
+                <ul>
+                    <li><strong>a. Type of reduction:</strong> Good apposition between fracture ends leads to early union. In children, even side-to-side contact between 2 fracture fragments can unite (called as <em>Bayonet reduction</em>).</li>
+                    <li><strong>b. Immobilisation:</strong> Strict immobilisation for adequate period as required for early &amp; better healing.</li>
+                    <li><strong>c. Compression at fracture site:</strong> Compression accelerates healing in cancellous bone.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="highlight-box">
+            <strong>Healing of Cancellous Bones:</strong> The healing of fractured cancellous bone follows a different pattern. The bone is of uniform spongy texture and has no medullary cavity so that there is a large area of contact between the trabeculae. Union can occur directly between the bony trabeculae. Subsequent to haematoma and granulation formation, mature osteoblasts lay down woven bone in the intercellular matrix, and the two fragments unite.
+            <br><br>
+            <strong>Primary &amp; Secondary Bone Healing (@sec=callus):</strong><br>
+            &bull; <strong>Primary fracture healing</strong> occurs where fracture haematoma has been disturbed, as in fractures treated operatively. The bone heals directly, without callus formation, and it is therefore difficult to evaluate union on X-rays.<br>
+            &bull; <strong>Secondary fracture healing</strong> occurs in fractures where fracture haematoma is not disturbed, as in cases treated non-operatively. There is healing with callus formation, and can be evaluated on X-rays. It also occurs in fractures operated without disturbing the fracture haematoma, as in fractures fixed with relative stability (e.g., comminuted fractures).
+        </div>
+
+        <!-- PRINCIPLES OF FRACTURE TREATMENT -->
+        <h2>Principles of Fracture Treatment</h2>
+        <h3 style="color: #a5a5a5;">Past Questions (TU) [TU 2056, 2072]</h3>
+        <ol style="margin-bottom: 20px; color: #a5a5a5; font-size: 0.9rem;">
+            <li>A 25 years male is brought to emergency after sustaining road traffic accident. He is suspected to have multiple injuries. How would you proceed to manage this patient? 5 (2072/8)</li>
+            <li>Enumerate impending signs of ischemia after limb fracture treatment. What instructions will you give to patients after immobilizing the limb in plaster cast? 1+1=2 (2058)</li>
+            <li>Describe the principles of long bone fracture management. 4 (2056)</li>
+            <li>A child of 7 yrs. of age sustains fracture of shaft of both bones of forearm. You have applied cast after closed reduction of fracture in Emergency. Describe in brief the instructions to be given to the patient or his parent before sending him home with reason? 4 (2063 S)</li>
+        </ol>
+
+        <p>It can be broadly done in 3 phases:</p>
+        <ul>
+            <li><strong>Phase-I:</strong> Emergency care.</li>
+            <li><strong>Phase-II:</strong> Definitive care (Reduction + Immobilisation + Preservation of function).</li>
+            <li><strong>Phase-III:</strong> Rehabilitation.</li>
+        </ul>
+
+        <h3>Phase-I: Emergency Care</h3>
+        <ul>
+            <li>Given at site of accident and emergency room.</li>
+            <li>Under ATLS protocol, patient is removed from further exposure to trauma &amp; <strong>ABCDE</strong> (Airway, Breathing, Circulation, Disability, Exposure) should be checked &amp; maintained.</li>
+            <li>A quick evaluation of the extent of injury at this stage enables a doctor to understand the seriousness of the problem. Particular attention is paid to head injury, chest injury and abdominal injury. These can be cause of early fatality. Any bleeding is recognised and stopped by local pressure.</li>
+            <li>Then, emergency care of fracture is done which consists of <strong>RICE</strong>:
+                <ul>
+                    <li><strong>R - Rest</strong> to the fracture site (by splinting using any available objects e.g., folded newspaper, cardboard, wooden plank etc). Followed by checking for distal neuro-vascular status. If gross deformity is present, correct it with gentle traction.</li>
+                    <li><strong>I - Ice application</strong> (to reduce pain and swelling).</li>
+                    <li><strong>C - Compression</strong> with crepe bandage (to reduce swelling).</li>
+                    <li><strong>E - Elevation</strong> of the injured limb above level of heart (to reduce swelling) using pillow (if lower limb) &amp; sling (if upper limb).</li>
+                </ul>
+            </li>
+            <li>Intramuscular analgesics (narcotic analgesics avoided if associated with head injury), broad spectrum antibiotics (for case of open fractures), Anti-tetanus serum injection (if open wound) and radiological investigations are sent.</li>
+        </ul>
+
+        <h3>Phase-II: Definitive Care</h3>
+        <p><strong>Aim:</strong> To get the limb function back to pre-injury level. Undisplaced fractures do not need reduction step while all displaced fractures need reduction either by closed method or open method and then its maintenance.</p>
+        <p>It is achieved with 3 fundamental principles of treatment:</p>
+        <ol>
+            <li>Reduction (open reduction or closed reduction)</li>
+            <li>Immobilisation / Hold Reduction (Non-operative or operative fixation)</li>
+            <li>Preservation of function of limbs.</li>
+        </ol>
+
+        <h3>1. Reduction</h3>
+        <p>It is the technique of placing the fracture ends of bone to proper anatomical alignment and contact to allow early healing with original anatomical form. It is not necessary in some situations like: if little/no displacement, or if reduction is unlikely to succeed (e.g., compression fracture of vertebra).</p>
+
+        <p><strong>A. Closed Reduction:</strong></p>
+        <ul>
+            <li><strong>a. Closed manipulation:</strong> Under GA and image intensifier, displaced bone fragment is felt and distal fragment is pulled in line of bone &amp; repositioned by reversing original direction of displacement. Most effective method when periosteum and muscles remain intact. But chance of soft tissue interposition is present.</li>
+            <li><strong>b. Continuous traction:</strong> Done for displaced unstable fracture due to muscle pull &amp; pull of gravity (i.e., re-displacing forces). Continuous traction is given to counteract re-displacing force &amp; maintained in proper anatomical position. Once fracture ends become sticky, traction is discontinued.</li>
+            <li><em>Preferred for closed reduction:</em> Minimally displaced fractures, most of fractures in children, fractures that are stable after reduction.</li>
+        </ul>
+
+        <p><strong>B. Open Reduction:</strong></p>
+        <p>Under this, fracture site is surgically exposed, fracture ends are reduced to anatomical position and fixed with internal / external fixators.</p>
+        <ul>
+            <li><strong>i. Absolute Indications (@AEIOU):</strong>
+                <ul>
+                    <li>Failure of closed reduction (Open last option)</li>
+                    <li>Displaced intra-articular fracture</li>
+                    <li>Displaced epiphyseal injuries of types III &amp; IV</li>
+                    <li>Major avulsion fracture e.g., Fracture of patella</li>
+                    <li>Non-union</li>
+                    <li>Unstable fractures</li>
+                </ul>
+            </li>
+            <li><strong>ii. Relative Indications (@MNOP):</strong>
+                <ul>
+                    <li>Delayed union &amp; mal-union</li>
+                    <li>Multiple fracture</li>
+                    <li>Pathological fracture</li>
+                    <li>Fractures where closed reduction is ineffective e.g., Neck of femur fracture</li>
+                    <li>Fracture with neuro-vascular injuries</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="viva-note">
+            <strong>Displaced &amp; Unstable Fractures:</strong><br>
+            &bull; <strong>Displaced fracture:</strong> Undisplaced fractures do not need reduction step while all displaced fractures need reduction compulsorily and it should be maintained afterwards. Reductions are basically guided by the knowledge of displacements.<br>
+            &bull; <strong>Unstable fractures:</strong> Fractures which even after reduction and immobilization have a risk to get displaced again. They need internal fixation in addition to reduction (e.g., closed reduction &amp; percutaneous pinning, or preferred ORIF using plates or nails and screws). Examples: Spine fractures like burst fractures, fracture-dislocations of spine, seat belt fractures, Monteggia and Galeazzi fracture dislocation. In some unstable fractures closed reduction and immobilization may be justified once but needs more frequent X-ray follow ups (almost weekly); if redisplaced then managed with fixation.
+        </div>
+
+        <h3>2. Immobilisation / Hold Reduction</h3>
+        <p>Reduced fracture fragments are held in the same anatomical position (by non-operative method) to promote soft tissue healing and allow free movement of the unaffected parts.</p>
+        <ul>
+            <li>i. To prevent re-displacement / angulation in fracture.</li>
+            <li>ii. To prevent movement that might interfere with union (to prevent tearing of early delicate capillaries especially in scaphoid fracture).</li>
+            <li>iii. To relieve pain.</li>
+        </ul>
+
+        <p><strong>Non-operative Methods of Immobilization:</strong></p>
+        <ul>
+            <li><strong>a. Strapping:</strong> Fractured finger is strapped to adjacent normal finger.</li>
+            <li><strong>b. Sling:</strong> e.g., Triangular sling for clavicle fracture.</li>
+            <li><strong>c. Immobilisation using Plaster of Paris:</strong> Most common method of immobilisation done by using plaster of paris (recently fibreglass cast is popular).</li>
+            <li><strong>d. Functional bracing:</strong> Fracture site is applied with PoP cast but leaving joints free or less restricted (so called as functional). It only prevents mobility of fracture site. Applied only when fracture end becomes sticky i.e., (3–6) weeks of traction/cast immobilisation. Especially used in fracture of femur/tibia/humerus. Greater risk of malunion.</li>
+            <li><strong>e. Continuous traction:</strong> Traction is applied to the part of the limb distal to fracture site to exert longitudinal pull and counteract re-displacing forces. Meanwhile, patient can exercise the muscle. Applied in 3 ways:
+                <ul>
+                    <li><strong>i. Traction by gravity:</strong> Only used for upper limb injuries, e.g., with wrist sling, weight of arm provides continuous traction to fracture of humerus.</li>
+                    <li><strong>ii. Skin traction:</strong> Holland strapping elastoplast is adhered to shaved skin &amp; held with bandage &amp; pull of maximum (4–5) kg is applied over the part distal to fracture site.</li>
+                    <li><strong>iii. Skeletal traction:</strong> Stiff wire or pin is inserted percutaneously via tibial tubercle (for hip/thigh or knee injuries) or lower tibia/calcaneum (for tibial fracture) &amp; cords are attached. Held in 3 ways:
+                        <ol>
+                            <li><em>Fixed traction:</em> e.g., Thomas splint pull is exerted against fixed bony point.</li>
+                            <li><em>Balanced/sliding traction:</em> e.g., traction cords are passed through pulleys at foot end of bed &amp; attached to weight &amp; counter traction is given by weight of body when foot of bed is raised.</li>
+                            <li><em>Combined traction:</em> e.g., both above tractions are applied.</li>
+                        </ol>
+                    </li>
+                </ul>
+            </li>
+            <li><strong>Complications of traction:</strong> Neuro-vascular compromise (traction tears &amp; circular bandage compresses blood vessels &amp; nerves); Pin site infection.</li>
+        </ul>
+
+        <p><strong>Operative Methods of Immobilisation (Internal Fixation):</strong></p>
+        <p>Reduced fracture ends are held by using inert metallic fixators (stainless steel screw, transfixing pin, metal plate, intra medullary nails or combinations).</p>
+        <ul>
+            <li><strong>Indications:</strong>
+                <ul>
+                    <li>i. Most common indication: Unstable fracture not held by non-operative mean.</li>
+                    <li>ii. Some fractures requiring rigid immobilisation.</li>
+                    <li>iii. After open reduction especially if associated with neurovascular injury.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Implant Name</th>
+                    <th>Primary Use</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="8">Intra-medullary nails</td>
+                    <td>Proximal femoral nail (PFN), Distal femoral nail (DFN), Proximal humeral nail (PHN), Reconstruction nail, Supracondylar nail</td>
+                    <td>Long bone fractures</td>
+                </tr>
+                <tr>
+                    <td>Kuntscher's nail</td>
+                    <td>Fracture shaft femur</td>
+                </tr>
+                <tr>
+                    <td>Smith-Petersen (SP) nail</td>
+                    <td>Fracture neck femur</td>
+                </tr>
+                <tr>
+                    <td>Talwalkar's nail</td>
+                    <td>Fracture forearm bones</td>
+                </tr>
+                <tr>
+                    <td>V-nail</td>
+                    <td>Fracture tibia</td>
+                </tr>
+                <tr>
+                    <td>Rush nail</td>
+                    <td>General purpose</td>
+                </tr>
+                <tr>
+                    <td>Hartshill rectangle</td>
+                    <td>Spine injuries</td>
+                </tr>
+                <tr>
+                    <td>GK nail (Grosse Kempf) / Gamma nail</td>
+                    <td>Fracture shaft femur / Intertrochanteric fracture</td>
+                </tr>
+                <tr>
+                    <td rowspan="4">Plates and screws</td>
+                    <td>Compression plate</td>
+                    <td>Transverse and oblique fractures of any long bone</td>
+                </tr>
+                <tr>
+                    <td>Neutralisation plate</td>
+                    <td>Comminuted fractures</td>
+                </tr>
+                <tr>
+                    <td>Buttress plate</td>
+                    <td>Condylar fracture of tibia</td>
+                </tr>
+                <tr>
+                    <td>Locking compression plate</td>
+                    <td>Peri-articular fractures</td>
+                </tr>
+                <tr>
+                    <td rowspan="4">Special implants</td>
+                    <td>SP nail-plate / Dynamic hip screw (DHS)</td>
+                    <td>Intertrochanteric fracture</td>
+                </tr>
+                <tr>
+                    <td>Condylar blade-plate</td>
+                    <td>Condylar fracture of femur</td>
+                </tr>
+                <tr>
+                    <td>T-plate</td>
+                    <td>Condylar fracture of tibia</td>
+                </tr>
+                <tr>
+                    <td>Cobra plate</td>
+                    <td>Hip arthrodesis</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">Others</td>
+                    <td>Steel wire (18G or 20G)</td>
+                    <td>Fracture of patella, olecranon</td>
+                </tr>
+                <tr>
+                    <td>K-wire (1–3 mm diameter)</td>
+                    <td>Fracture of small bones</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <ul>
+            <li><strong>i. Steel wire:</strong> 18G or 20G steel wire. Used for small bone fracture e.g., patella. Two subtypes: (A) <em>Transfixing wire</em> (passed percutaneously to hold major fragments together; done in pediatric fracture); (B) <em>Circlage or tension band wires</em> (loops of wire placed around 2 bone fragments and tightened to compress fragments together).</li>
+            <li><strong>ii. Kirschner wire (K-wire):</strong> 1–3 mm in diameter. Used for fixation of fracture of small bones of hands &amp; feet.</li>
+            <li><strong>iii. Intramedullary nail:</strong> Hollow rod of stainless steel inserted into medullary canal of long bones (femur/tibia). Gives stability to fracture &amp; rotational force is resisted by transverse interlocking screws.</li>
+            <li><strong>iv. Interfragmentary screws:</strong> Used to fix small fragment to main bone by which compression effect is exerted, e.g., chip fracture of malleolus of tibia/fibula.</li>
+            <li><strong>v. Plates &amp; screws:</strong> Fracture fragments held using plate &amp; stabilised by inserting screw. Useful for metaphyseal fractures of long bones &amp; diaphyseal fractures of radius and ulna.</li>
+            <li><strong>vi. Combinations of implants.</strong></li>
+        </ul>
+
+        <h3>Different Modes of Plating</h3>
+        <ul>
+            <li><strong>A. Neutralisation:</strong> A lag screw is used to neutralize bending, shear and rotational forces. Aim is not to achieve compression (already achieved by lag screw). Also used as an adjunct where screws are used alone in long bones—provides further resistance to bending or twisting forces.</li>
+            <li><strong>B. Compression:</strong> Bringing the two fragments closer to each other so that the fragments oppose well. Used on transverse and oblique fractures. Often useful in metaphyseal fractures which heal without periosteal callus.</li>
+            <li><strong>C. Buttressing:</strong> An architectural structure built against or projecting from a wall to support/reinforce it. Used to prevent collapse in fracture patterns unstable under compressive forces. Very thin compared to compression plate, mostly applied on compressive surface. Most common way plates are used around joints.</li>
+            <li><strong>D. Tension band:</strong> When plate is placed on tensile surface, bending force is converted into compression force which stimulates callus formation.</li>
+            <li><strong>E. Antiglide:</strong> Plate is fixed so it prevents distal fragment from overriding when force is applied along long axis of bone. Distal fragment is firmly wedged between plate and fracture surface of proximal plane. Mostly applied in fracture of distal fibula; a variation of compression plating.</li>
+        </ul>
+
+        <p><strong>Complications of Internal Fixation:</strong> (i) Infection; (ii) Non-union (if fixed rigidly with wide gap, interposition of soft tissue, or damage to blood supply during implant placement); (iii) Implant failure; (iv) Re-fracture.</p>
+
+        <h3>2. External Fixation [KU 2010]</h3>
+        <p>Another means of immobilisation done especially for open fractures in which internal fixation can't be done due to risk of infection. Pins are passed percutaneously to hold the bone, and connected outside to a bar with the help of clamps.</p>
+        <ul>
+            <li><strong>i. Pin fixators:</strong> 3–4 mm sized pins are passed through the bone, held outside with tubular rods and clamps.</li>
+            <li><strong>ii. Ring fixators:</strong> Thin 'K' wires 1–2 mm are passed through the bone, held outside with rings. Especially done for fracture of tibia and pelvis, also femur, humerus, lower radius and bones of hand.</li>
+        </ul>
+        <p><strong>Indications:</strong></p>
+        <ul>
+            <li>i. Fracture with severe soft tissue damage requiring wound care and dressing/skin grafting.</li>
+            <li>ii. Fracture with neuro-vascular damage.</li>
+            <li>iii. Severely comminuted and unstable fractures.</li>
+            <li>iv. Non-united fracture which can be excised and compressed (sometimes elongated).</li>
+            <li>v. Fracture of pelvis which can't be held in reduced position by other methods.</li>
+            <li>vi. Infected fractures.</li>
+            <li>vii. Severe multiple injuries requiring early stabilisation.</li>
+        </ul>
+        <p><strong>Complications:</strong> (i) Damage to soft tissue structure (by pins); (ii) Over distraction non-union may occur if large gap between fragments occurs; (iii) Pin track infection.</p>
+
+        <h3>3. Functional Use of Limb</h3>
+        <p>Once fracture ends become sticky, limb is subjected to permissible range of movement using supporting devices like braces, cast, calipers or walking aids (walker, crutches, stick) to allow controlled weight bearing.</p>
+
+        <h3>Algorithm for Basic Treatment of Fractures (After Emergency Care)</h3>
+        <div class="flow-step">Fracture (Examine for neurovascular deficit)</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step"><strong>Undisplaced:</strong> Immobilisation &rarr; Physiotherapy</div>
+        <div class="flow-step"><strong>Displaced (Closed Reduction: Manipulation / Traction):</strong><br>
+            &bull; Acceptable position &rarr; Immobilisation &rarr; Physiotherapy<br>
+            &bull; Unacceptable position &rarr; Open reduction, internal fixation &rarr; Physiotherapy
+        </div>
+        <div class="flow-step"><strong>Displaced (Primary* Open Reduction &amp; Internal Fixation):</strong> Physiotherapy<br>
+            <em style="font-size:0.8rem; color:#888888;">*Open reduction straightaway is required for some fractures.</em>
+        </div>
+
+        <!-- PHASE III: REHABILITATION -->
+        <h2>Phase-III: Rehabilitation of Fractured Limb</h2>
+        <p>Starts from time of injury and continues till recovery of anatomy and function of affected limbs occurs. Consists of:</p>
+        <ol>
+            <li><strong>Joint mobilisation &amp; limb elevation:</strong> Initially by <em>passive movement</em> (by other person), and once pain decreases, <em>active assisted movement</em> or <em>active movement</em> (by patient). Prevents joint stiffness &amp; muscle wasting (<em>fracture disease</em>). Also includes hot fomentation, gentle massage and manipulation of affected area.</li>
+            <li><strong>Muscle reduction exercise:</strong> Done during immobilisation (<em>static contraction</em>—contraction without joint movement) or after removing implants (<em>dynamic contraction</em>—contraction with joint movement) to prevent muscle wasting.</li>
+            <li><strong>Gait training / functional use of limb.</strong></li>
+        </ol>
+
+        <!-- CAST AND SLABS -->
+        <h2>Cast and Slabs</h2>
+        <p><strong>Mechanism of Action of Plaster of Paris (PoP):</strong> Also called Gypsum salt (chemical formula <strong>CaSO<sub>4</sub>.&frac12;H<sub>2</sub>O</strong>, Calcium sulphate hemihydrate in dry form). When mixed with water, it converts to hydrated form (<strong>CaSO<sub>4</sub>.2H<sub>2</sub>O</strong>), an exothermic (heat-producing) and irreversible reaction that sets in the specified shape on drying (setting time depends on quality of PoP and water temperature). Time taken to change from crystalline form to anhydrous form is <strong>(24–72) hours</strong>.</p>
+        <ul>
+            <li><strong>Functions:</strong> (1) Reduce pain; (2) Reduce further damage to vessels and nerves; (3) Facilitates patient transportation; (4) Immobilisation of fracture site.</li>
+            <li><strong>Types of plaster bandages:</strong> (i) Home made bandages; (ii) Readymade bandages (proprietary bandages).</li>
+            <li><strong>Applied in 2 forms:</strong>
+                <ul>
+                    <li><strong>i. Slab:</strong> Covers only part of circumference of limb. Used for immobilisation of soft tissue injury and reinforcing plaster cast. <em>Advantages:</em> safer than cast as it allows for swelling with no compressive force and allows following up wounds/incisions. <em>Disadvantages:</em> less effective immobilisation with more possibility for displacement.</li>
+                    <li><strong>ii. Cast:</strong> Covers whole circumference of limbs. Thickness varies as per type and site of fractures.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Principles of Applying Cast</h3>
+        <ol>
+            <li>It should cover &amp; immobilise joints above &amp; below the fracture (<em>p-pair of joints</em>).</li>
+            <li>It should cover &amp; immobilise joint in the functional position except in Colles' fracture (<em>p-position important</em>).</li>
+            <li>Not too tight or too loose.</li>
+            <li>Upper extremities: Use (8–10) layers.</li>
+            <li>Lower extremities: (12–15) layers; up to 20 layers if big person.</li>
+            <li>Pad the limb adequately, especially on bony prominences (<em>p-padding</em>).</li>
+            <li>Cast is applied with smooth surface.</li>
+            <li>Distal neurovascular status should be checked after cast application and confirmed with X-ray.</li>
+        </ol>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name of the Cast</th>
+                    <th>Use</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Minerva cast</td><td>Cervical spine disease</td></tr>
+                <tr><td>Risser's cast</td><td>Scoliosis</td></tr>
+                <tr><td>Turn-buckle cast</td><td>Scoliosis</td></tr>
+                <tr><td>Shoulder spica</td><td>Shoulder immobilisation</td></tr>
+                <tr><td>U-slab</td><td>Fracture of the humerus</td></tr>
+                <tr><td>Hanging cast</td><td>Fracture of the humerus</td></tr>
+                <tr><td>Colles' cast</td><td>Colles' fracture</td></tr>
+                <tr><td>Hip spica</td><td>Fracture of the femur</td></tr>
+                <tr><td>Cylinder cast</td><td>Fracture of patella</td></tr>
+                <tr><td>Patellar tendon bearing cast (PTB)</td><td>Fracture of tibia</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size: 0.85rem; color: var(--accent-color);"><em>Note:</em> A spica is a cast where a limb and a part of the trunk are included, e.g., hip spica, shoulder spica.</p>
+
+        <h3>After Care of Plaster Cast / Slab [TU 2063, 2058]</h3>
+        <ul>
+            <li>i. Check if any cracks present.</li>
+            <li>ii. Avoid wetting of slab/cast.</li>
+            <li>iii. Mobilise the joints that are free to move (not included within cast) to prevent joint stiffness and disuse atrophy of muscle (fracture disease).</li>
+            <li>iv. Gradual weight bearing is done for lower limb fracture.</li>
+            <li>v. Replace the cast with functional brace as early as possible when healing permits to allow joint movement.</li>
+            <li>vi. Wait for first few days to see for any signs of a tight cast: unrelenting pain (especially stretch pain), swelling over fingers, inability to move fingers, hypoaesthesia and bluish discolouration of digits. Prevented by adequate padding and elevating extremity for first 2–3 days.</li>
+        </ul>
+        <div class="viva-note">
+            <strong>Mnemonic — Cast Aftercare:</strong> <em>"Wet, Weight, Wait and Elevate"</em> — implying not to wet the plaster, gradual weight bearing and mobilization, wait for signs of tight cast or pressure sores, and elevate the extremity in first 2–3 days.
+        </div>
+
+        <p><strong>Complications of Plaster / Cast Applications:</strong></p>
+        <ol>
+            <li><strong>Tight cast:</strong> Forms a closed compartment preventing expansion due to soft tissue edema and hematoma, impairing neurovascular supply &rarr; compartment syndrome.</li>
+            <li><strong>Plaster sores / pressure sore:</strong> Improper cotton padding leaving bony prominences exposed, foreign body in cast, or irregular inner surface compresses bony prominences.</li>
+            <li><strong>Skin abrasion / laceration:</strong> Occurs while removing plaster, especially with electric saw.</li>
+            <li><strong>Loose cast:</strong> Occurs when cast is applied during tissue swelling.</li>
+        </ol>
+
+        <!-- FUNCTIONAL BRACING -->
+        <h2>Functional Bracing</h2>
+        <p>A brace is a type of cast where the joints are included so that while the fracture is kept in position, the joints can also be mobilized. Based on the principle that continuous function while a fracture is uniting encourages osteogenesis, promotes tissue healing, and prevents joint stiffness, accelerating rehabilitation. Hydraulic pressure generated within the compartment immobilizes the fracture and helps alignment. Stability is maintained by loading.</p>
+        <ul>
+            <li><strong>Indications:</strong> Fracture ends should be sticky; minor movements at fracture site should be pain free; reasonable resistance to telescoping; any deformity should disappear once deforming force is removed.</li>
+            <li><strong>Contraindications:</strong> Lack of patient cooperation; patients with spastic disorders; isolated tibial fractures; open fractures; intra-articular fractures.</li>
+            <li><strong>Advantages:</strong> Can hold fracture reasonably well; allows movement of joints reducing stiffness and muscle wasting; intermittent loading by muscle activity &amp; weight bearing promotes local blood flow &amp; electrical fields beneficial for healing.</li>
+        </ul>
+
+        <!-- ILIZAROV TECHNIQUE -->
+        <h2>Ilizarov Technique</h2>
+        <p>The Ilizarov apparatus is a type of external fixation used in orthopedic surgery to lengthen or reshape limb bones. Main principle: <strong>distraction osteogenesis</strong> (any living tissue subjected to constant stretch under biological conditions can grow to any extent).</p>
+        <ul>
+            <li><strong>Biological conditions:</strong> (i) Aligning the fracture with minimal damage to its vascularity; (ii) Performing an 'osteotomy' of the bone (e.g., limb lengthening) without damaging periosteal and endosteal blood supply — termed <strong>corticotomy</strong> by Ilizarov.</li>
+            <li><strong>Process:</strong> Whole segment stabilised by a ring fixator (protects growing tissues from bending/shearing forces, permits axial loading). Distraction or compression applied by twisting nuts on threaded rods at the rate of <strong>1 mm per day</strong> (in four sittings: <strong>&frac14; mm, four times a day</strong>). Thin (1.5 or 1.8 mm) stainless steel wires inserted through bone, put under tension for stiffness, and bolted to steel rings.</li>
+            <li><strong>Uses:</strong> (1) Limb lengthening; (2) Non-union; (3) Deformity correction; (4) Osteomyelitis; (5) Arthrodesis.</li>
+            <li><strong>Advantages:</strong> Immediate load bearing; healthy viable bone in place of devascularized bone; correction of more than one problem by one-stage operation.</li>
+            <li><strong>Disadvantages:</strong> Inconvenience (hampers normal activity); long duration of treatment; pin tract infection; nerve palsy by pin insertion or traction; joint stiffness caused by transfixation of soft tissues.</li>
+        </ul>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MONOLITH. Built to persist.</p>
+    </footer>
+
+</body>
+</html>
